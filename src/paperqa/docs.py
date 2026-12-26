@@ -29,6 +29,11 @@ from paperqa.llms import (
 )
 from paperqa.prompts import CANNOT_ANSWER_PHRASE, EMPTY_CONTEXTS
 from paperqa.readers import read_doc
+from paperqa.retrieval import (
+    BiomedicalRetrievalPipeline,
+    RetrievalCandidate,
+    RetrievalTrace,
+)
 from paperqa.settings import MaybeSettings, get_settings
 from paperqa.types import Doc, DocDetails, DocKey, PQASession, Text
 from paperqa.utils import (
@@ -112,11 +117,14 @@ class Docs(BaseModel):  # noqa: PLW1641  # TODO: add __hash__
         elif maybe_is_html(file):
             suffix = ".html"
 
-        with tempfile.NamedTemporaryFile(suffix=suffix) as f:
-            f.write(file.read())
-            f.seek(0)
+        tmp_path: str | None = None
+        try:
+            # Use delete=False and close before re-opening for Windows compatibility
+            with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as f:
+                f.write(file.read())
+                tmp_path = f.name
             return await self.aadd(
-                Path(f.name),
+                Path(tmp_path),
                 citation=citation,
                 docname=docname,
                 dockey=dockey,
@@ -128,6 +136,9 @@ class Docs(BaseModel):  # noqa: PLW1641  # TODO: add __hash__
                 embedding_model=embedding_model,
                 **kwargs,
             )
+        finally:
+            if tmp_path is not None:
+                Path(tmp_path).unlink(missing_ok=True)
 
     async def aadd_url(
         self,
@@ -453,6 +464,90 @@ class Docs(BaseModel):  # noqa: PLW1641  # TODO: add __hash__
                 t.embedding = t_embedding
         await self.texts_index.add_texts_and_embeddings(texts)
 
+    async def retrieve_candidates(
+        self,
+        query: str,
+        k: int,
+        settings: MaybeSettings = None,
+        embedding_model: EmbeddingModel | None = None,
+        partitioning_fn: Callable[[Embeddable], int] | None = None,
+        retrieval_pipeline: BiomedicalRetrievalPipeline | None = None,
+    ) -> RetrievalTrace:
+        """Retrieve passages with full scoring, evidence, and latency trace.
+
+        When ``settings.retrieval.enabled`` is True (or ``retrieval_pipeline`` is
+        explicitly provided), executes the upgraded hybrid -> rerank -> evidence
+        filtering pipeline. Otherwise runs the exact original PaperQA MMR search
+        and wraps the output into a ``RetrievalTrace``.
+        """
+        import time
+
+        settings = get_settings(settings)
+        if embedding_model is None:
+            embedding_model = settings.get_embedding_model()
+
+        self.texts_index.mmr_lambda = settings.texts_index_mmr_lambda
+        await self._build_texts_index(
+            embedding_model,
+            with_enrichment=settings.parsing.should_parse_and_enrich_media[1],
+        )
+
+        if retrieval_pipeline is not None or settings.retrieval.enabled:
+            pipeline = retrieval_pipeline or BiomedicalRetrievalPipeline.from_settings(
+                settings.retrieval
+            )
+            return await pipeline.run(
+                query=query,
+                k=k,
+                texts=self.texts,
+                vector_store=self.texts_index,
+                embedding_model=embedding_model,
+                deleted_dockeys={str(d) for d in self.deleted_dockeys},
+            )
+
+        # Baseline original PaperQA2 MMR retrieval path
+        t0 = time.perf_counter()
+        _k = k + len(self.deleted_dockeys)
+        raw_texts, raw_scores = await self.texts_index.max_marginal_relevance_search(
+            query,
+            k=_k,
+            fetch_k=2 * _k,
+            embedding_model=embedding_model,
+            partitioning_fn=partitioning_fn,
+        )
+        dense_ms = (time.perf_counter() - t0) * 1000.0
+        candidates: list[RetrievalCandidate] = []
+        for rank, (m, sc) in enumerate(
+            zip(raw_texts, raw_scores, strict=True), start=1
+        ):
+            if not isinstance(m, Text) or m.doc.dockey in self.deleted_dockeys:
+                continue
+            candidates.append(
+                RetrievalCandidate(
+                    text=m,
+                    chunk_id=m.name,
+                    docname=m.doc.docname,
+                    dockey=str(m.doc.dockey),
+                    citation=m.doc.formatted_citation,
+                    dense_score=float(sc),
+                    dense_rank=rank,
+                    final_score=float(sc),
+                    final_rank=len(candidates) + 1,
+                )
+            )
+            if len(candidates) >= k:
+                break
+        return RetrievalTrace(
+            query=query,
+            mode="baseline_mmr",
+            total_corpus_chunks=len(self.texts),
+            dense_candidates=len(candidates),
+            returned_candidates=len(candidates),
+            latency_ms_total=dense_ms,
+            latency_ms_dense=dense_ms,
+            candidates=candidates,
+        )
+
     async def retrieve_texts(
         self,
         query: str,
@@ -461,8 +556,21 @@ class Docs(BaseModel):  # noqa: PLW1641  # TODO: add __hash__
         embedding_model: EmbeddingModel | None = None,
         partitioning_fn: Callable[[Embeddable], int] | None = None,
     ) -> list[Text]:
-        """Perform MMR search with the input query on the internal index."""
+        """Perform retrieval (baseline MMR by default, or upgraded biomedical pipeline)."""
         settings = get_settings(settings)
+        if settings.retrieval.enabled:
+            trace = await self.retrieve_candidates(
+                query=query,
+                k=k,
+                settings=settings,
+                embedding_model=embedding_model,
+                partitioning_fn=partitioning_fn,
+            )
+            return [
+                BiomedicalRetrievalPipeline.attach_metadata_to_text(c)
+                for c in trace.candidates
+            ]
+
         if embedding_model is None:
             embedding_model = settings.get_embedding_model()
 

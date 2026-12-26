@@ -753,6 +753,153 @@ def merge_default_litellm_model_settings(
     ) | (config or {})
 
 
+class RetrievalSettings(BaseModel):
+    """Opt-in settings for hybrid retrieval, biomedical reranking, and evidence filtering.
+
+    When ``enabled`` is False (default), PaperQA2 uses its exact original MMR
+    vector retrieval pipeline.
+    """
+
+    model_config = ConfigDict(extra="forbid")
+
+    enabled: bool = Field(
+        default=False,
+        description="Enable the upgraded biomedical retrieval pipeline.",
+    )
+    # Stage 1: Hybrid retrieval (BM25 + dense + weighted RRF)
+    enable_hybrid: bool = Field(
+        default=True,
+        description="Combine Okapi BM25 and dense vector retrieval using weighted RRF.",
+    )
+    bm25_weight: float = Field(
+        default=0.5,
+        ge=0.0,
+        description="Weight for BM25 lexical ranks in Reciprocal Rank Fusion.",
+    )
+    dense_weight: float = Field(
+        default=0.5,
+        ge=0.0,
+        description="Weight for dense vector ranks in Reciprocal Rank Fusion.",
+    )
+    rrf_k: int = Field(
+        default=60,
+        ge=1,
+        description="Smoothing constant k in Reciprocal Rank Fusion.",
+    )
+    bm25_k1: float = Field(
+        default=1.5,
+        ge=0.0,
+        description="Okapi BM25 term frequency saturation parameter k1.",
+    )
+    bm25_b: float = Field(
+        default=0.75,
+        ge=0.0,
+        le=1.0,
+        description="Okapi BM25 document length normalization parameter b.",
+    )
+    hybrid_top_k: int = Field(
+        default=20,
+        ge=1,
+        description="Number of fused candidates passed from Stage 1 to Stage 2.",
+    )
+    # Stage 2: Biomedical CrossEncoder reranking
+    enable_reranking: bool = Field(
+        default=True,
+        description="Enable second-stage CrossEncoder reranking.",
+    )
+    reranker_model: str = Field(
+        default="ncbi/MedCPT-Cross-Encoder",
+        description="Primary CrossEncoder model name for biomedical reranking.",
+    )
+    reranker_fallback_model: str | None = Field(
+        default="cross-encoder/ms-marco-MiniLM-L-6-v2",
+        description="Fallback CrossEncoder model if the primary model cannot load.",
+    )
+    reranker_device: str | None = Field(
+        default=None,
+        description="Optional torch device override ('cpu', 'cuda', etc.).",
+    )
+    reranker_batch_size: int = Field(
+        default=8,
+        ge=1,
+        description="Batch size for CrossEncoder inference.",
+    )
+    reranker_max_length: int = Field(
+        default=512,
+        ge=32,
+        description="Maximum token sequence length for CrossEncoder inputs.",
+    )
+    reranker_local_files_only: bool = Field(
+        default=False,
+        description="Restrict CrossEncoder loading to locally cached HuggingFace files.",
+    )
+    reranker_allow_passthrough_fallback: bool = Field(
+        default=True,
+        description="Preserve Stage 1 order with a warning if no reranker can load.",
+    )
+    rerank_top_k: int = Field(
+        default=15,
+        ge=1,
+        description="Number of candidates kept after reranking before evidence filtering.",
+    )
+    # Stage 3: Evidence classification and filtering
+    enable_evidence_filter: bool = Field(
+        default=True,
+        description="Enable evidence classification and human clinical trial prioritization.",
+    )
+    evidence_filter_mode: str = Field(
+        default="prioritize",
+        description="Filtering mode: 'prioritize' (keep all, reorder) or 'strict_human'.",
+    )
+    evidence_min_confidence: float = Field(
+        default=0.28,
+        ge=0.0,
+        le=1.0,
+        description="Minimum confidence before falling back to 'unknown'.",
+    )
+    evidence_min_retained: int = Field(
+        default=1,
+        ge=0,
+        description="Minimum candidates retained when strict_human mode finds too few trials.",
+    )
+    evidence_use_doc_overview: bool = Field(
+        default=True,
+        description="Include first chunk of each document when classifying evidence type.",
+    )
+    human_trial_boost: float = Field(
+        default=1.35,
+        gt=0.0,
+        description="Multiplicative score boost for human clinical trials on positive scores.",
+    )
+    unknown_multiplier: float = Field(
+        default=1.0,
+        gt=0.0,
+        description="Multiplicative score factor for unknown/ambiguous evidence.",
+    )
+    preclinical_multiplier: float = Field(
+        default=0.78,
+        gt=0.0,
+        description="Multiplicative score factor for preclinical evidence.",
+    )
+    animal_study_multiplier: float = Field(
+        default=0.72,
+        gt=0.0,
+        description="Multiplicative score factor for animal study evidence.",
+    )
+    human_trial_logit_bonus: float = Field(
+        default=1.5,
+        description="Additive CrossEncoder logit bonus for human clinical trials.",
+    )
+    preclinical_logit_penalty: float = Field(
+        default=-1.0,
+        description="Additive CrossEncoder logit adjustment for preclinical evidence.",
+    )
+    animal_study_logit_penalty: float = Field(
+        default=-1.25,
+        description="Additive CrossEncoder logit adjustment for animal study evidence.",
+    )
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(extra="ignore")
 
@@ -839,6 +986,7 @@ class Settings(BaseSettings):
     parsing: ParsingSettings = Field(default_factory=ParsingSettings)
     prompts: PromptSettings = Field(default_factory=PromptSettings)
     agent: AgentSettings = Field(default_factory=AgentSettings)
+    retrieval: RetrievalSettings = Field(default_factory=RetrievalSettings)
 
     def get_index_name(self) -> str:
         """Get programmatically generated index name.

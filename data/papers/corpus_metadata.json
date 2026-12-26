@@ -1,0 +1,705 @@
+{
+  "specs": [
+    {
+      "slot_id": "doxo_human",
+      "topic": "doxorubicin_cardiotoxicity",
+      "evidence_label": "human_clinical_trial",
+      "plos_query": "title:doxorubicin AND (abstract:randomized OR abstract:trial OR abstract:\"clinical trial\") AND (abstract:cardiotoxicity OR abstract:cardiac OR abstract:heart) AND doc_type:full",
+      "must_match_title": [
+        "doxorubicin"
+      ],
+      "must_match_any": [
+        "randomized",
+        "clinical trial",
+        "patients",
+        "phase"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "protocol",
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine",
+        "in vitro",
+        "h9c2",
+        "cell"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "apap_human",
+      "topic": "acetaminophen_hepatotoxicity",
+      "evidence_label": "human_clinical_trial",
+      "plos_query": "(title:acetaminophen OR title:paracetamol) AND (abstract:randomized OR abstract:\"clinical trial\") AND (abstract:liver OR abstract:hepatotoxicity OR abstract:hepatic OR abstract:overdose) AND doc_type:full",
+      "must_match_title": [
+        "acetaminophen",
+        "paracetamol"
+      ],
+      "must_match_any": [
+        "randomized",
+        "clinical trial",
+        "patients",
+        "volunteers"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "protocol",
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine",
+        "in vitro",
+        "hepg2",
+        "zebrafish"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "metformin_human",
+      "topic": "metformin_safety",
+      "evidence_label": "human_clinical_trial",
+      "plos_query": "title:metformin AND (title:randomized OR title:trial OR title:safety) AND abstract:patients AND doc_type:full",
+      "must_match_title": [
+        "metformin"
+      ],
+      "must_match_any": [
+        "randomized",
+        "placebo",
+        "clinical trial",
+        "patients"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "protocol",
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine",
+        "in vitro",
+        "cell"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "dex_human",
+      "topic": "dexamethasone_safety",
+      "evidence_label": "human_clinical_trial",
+      "plos_query": "title:dexamethasone AND (title:trial OR title:randomized OR title:COVID-19 OR title:safety) AND abstract:patients AND doc_type:full",
+      "must_match_title": [
+        "dexamethasone"
+      ],
+      "must_match_any": [
+        "randomized",
+        "clinical trial",
+        "patients",
+        "placebo"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "protocol",
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine",
+        "in vitro",
+        "rabbits",
+        "canine"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "aspirin_human",
+      "topic": "aspirin_safety",
+      "evidence_label": "human_clinical_trial",
+      "plos_query": "title:aspirin AND (title:randomized OR title:trial OR title:bleeding OR title:safety) AND abstract:patients AND doc_type:full",
+      "must_match_title": [
+        "aspirin"
+      ],
+      "must_match_any": [
+        "randomized",
+        "clinical trial",
+        "patients",
+        "placebo"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "protocol",
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine",
+        "in vitro"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "ibuprofen_human",
+      "topic": "ibuprofen_safety",
+      "evidence_label": "human_clinical_trial",
+      "plos_query": "title:ibuprofen AND (abstract:randomized OR abstract:\"clinical trial\") AND (abstract:adverse OR abstract:safety OR abstract:pain OR abstract:renal) AND doc_type:full",
+      "must_match_title": [
+        "ibuprofen"
+      ],
+      "must_match_any": [
+        "randomized",
+        "clinical trial",
+        "patients",
+        "placebo"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "protocol",
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine",
+        "in vitro",
+        "dog",
+        "canine",
+        "horse"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "doxo_animal",
+      "topic": "doxorubicin_cardiotoxicity",
+      "evidence_label": "animal_study",
+      "plos_query": "title:doxorubicin AND (title:cardiotoxicity OR title:cardiac) AND (title:mice OR title:rats OR title:rat OR title:mouse) AND doc_type:full",
+      "must_match_title": [
+        "doxorubicin"
+      ],
+      "must_match_any": [
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "randomized",
+        "clinical trial",
+        "patient"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "apap_animal",
+      "topic": "acetaminophen_hepatotoxicity",
+      "evidence_label": "animal_study",
+      "plos_query": "(title:acetaminophen OR title:paracetamol) AND (title:hepatotoxicity OR title:liver) AND (title:mice OR title:rats OR title:rat OR title:mouse) AND doc_type:full",
+      "must_match_title": [
+        "acetaminophen",
+        "paracetamol"
+      ],
+      "must_match_any": [
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "randomized",
+        "clinical trial",
+        "patient"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "metformin_animal",
+      "topic": "metformin_safety",
+      "evidence_label": "animal_study",
+      "plos_query": "title:metformin AND (title:mice OR title:rats OR title:rat OR title:mouse) AND (abstract:liver OR abstract:kidney OR abstract:toxicity OR abstract:safety OR abstract:heart) AND doc_type:full",
+      "must_match_title": [
+        "metformin"
+      ],
+      "must_match_any": [
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "randomized",
+        "clinical trial",
+        "patient"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "dex_animal",
+      "topic": "dexamethasone_safety",
+      "evidence_label": "animal_study",
+      "plos_query": "title:dexamethasone AND (title:mice OR title:rats OR title:rat OR title:mouse) AND (abstract:lung OR abstract:toxicity OR abstract:inflammation OR abstract:injury) AND doc_type:full",
+      "must_match_title": [
+        "dexamethasone"
+      ],
+      "must_match_any": [
+        "mice",
+        "mouse",
+        "rats",
+        "rat",
+        "murine"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "randomized",
+        "clinical trial",
+        "patient"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "doxo_preclinical",
+      "topic": "doxorubicin_cardiotoxicity",
+      "evidence_label": "preclinical",
+      "plos_query": "title:doxorubicin AND (title:cardiomyocytes OR title:H9c2 OR title:\"in vitro\" OR title:cardiotoxicity) AND (abstract:\"in vitro\" OR abstract:H9c2 OR abstract:hiPSC OR abstract:cytotoxicity) AND doc_type:full",
+      "must_match_title": [
+        "doxorubicin"
+      ],
+      "must_match_any": [
+        "in vitro",
+        "cardiomyocyte",
+        "h9c2",
+        "hipsc",
+        "cytotoxicity",
+        "cell viability"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "randomized",
+        "clinical trial",
+        "patients",
+        "mice",
+        "rats"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "apap_preclinical",
+      "topic": "acetaminophen_hepatotoxicity",
+      "evidence_label": "preclinical",
+      "plos_query": "(title:acetaminophen OR title:paracetamol) AND (title:hepatocytes OR title:HepG2 OR title:\"in vitro\" OR title:organoid OR title:toxicity) AND (abstract:HepG2 OR abstract:hepatocytes OR abstract:\"in vitro\" OR abstract:cytotoxicity) AND doc_type:full",
+      "must_match_title": [
+        "acetaminophen",
+        "paracetamol"
+      ],
+      "must_match_any": [
+        "in vitro",
+        "hepg2",
+        "hepatocyte",
+        "organoid",
+        "cytotoxicity",
+        "cell"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "randomized",
+        "clinical trial",
+        "patients",
+        "mice",
+        "rats"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "metformin_preclinical",
+      "topic": "metformin_safety",
+      "evidence_label": "preclinical",
+      "plos_query": "title:metformin AND (title:\"in vitro\" OR title:hepatocytes OR title:cells OR title:mitochondrial OR title:cytotoxicity) AND (abstract:\"in vitro\" OR abstract:viability OR abstract:mitochondrial OR abstract:apoptosis) AND doc_type:full",
+      "must_match_title": [
+        "metformin"
+      ],
+      "must_match_any": [
+        "in vitro",
+        "cell",
+        "hepatocyte",
+        "mitochondrial",
+        "cytotoxicity"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "randomized",
+        "clinical trial",
+        "patients",
+        "mice",
+        "rats"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    },
+    {
+      "slot_id": "dex_preclinical",
+      "topic": "dexamethasone_safety",
+      "evidence_label": "preclinical",
+      "plos_query": "title:dexamethasone AND (title:\"in vitro\" OR title:macrophages OR title:cells OR title:organoid OR title:cytotoxicity) AND (abstract:\"in vitro\" OR abstract:macrophage OR abstract:cytokine OR abstract:cell) AND doc_type:full",
+      "must_match_title": [
+        "dexamethasone"
+      ],
+      "must_match_any": [
+        "in vitro",
+        "macrophage",
+        "organoid",
+        "cell",
+        "cytokine"
+      ],
+      "avoid_title": [
+        "meta-analysis",
+        "systematic review",
+        "randomized",
+        "clinical trial",
+        "patients",
+        "mice",
+        "rats"
+      ],
+      "min_pages": 4,
+      "max_pages": 35
+    }
+  ],
+  "documents": [
+    {
+      "slot_id": "apap_human",
+      "file_location": "apap_human_0117625.pdf",
+      "doi": "10.1371/journal.pone.0117625",
+      "pmcid": "PMC4338200",
+      "pmid": "25705899",
+      "title": "Perioperative Intravenous Acetaminophen Attenuates Lipid Peroxidation in Adults Undergoing Cardiopulmonary Bypass: A Randomized Clinical Trial",
+      "authors": "Frederic T. Billings IV; Michael R. Petracek; L. Jackson Roberts II; Mias Pretorius",
+      "year": "2015",
+      "journal": "PLOS ONE",
+      "topic": "acetaminophen_hepatotoxicity",
+      "ground_truth_evidence_type": "human_clinical_trial",
+      "pub_types": "research-article; Randomized Controlled Trial; Journal Article; Research Support, N.I.H., Extramural",
+      "cited_by_count": 26,
+      "page_count": 13,
+      "text_chars": 40828,
+      "file_size_bytes": 535974,
+      "sha256": "283a4e0aa5502ea97b87efa700170e0f7ce89815e9324a39ab114e59d1ae392d",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0117625&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Background: Cardiopulmonary bypass (CPB) lyses erythrocytes and induces lipid peroxidation, indicated by increasing plasma concentrations of free hemoglobin, F2-isoprostanes, and isofurans. Acetaminophen attenuates hemeprotein-mediated lipid peroxidation, reduces plasma and urine concentrations of F2-isoprostanes, and preserves kidney function in an animal model of rhabdomyolysis. Acetaminophen also attenuates plasma concentrations of isofurans in children undergoing CPB. The effect of acetaminophen on lipid peroxidation in adults has not been studied. This was a pilot study designed to test the hypothesis that acetaminophen attenuates lipid peroxidation in adults undergoing CPB and to generate data for a clinical trial aimed to reduce acute kidney injury following cardiac surgery. Methods and Results: In a prospective double-blind placebo-controlled clinical trial, sixty adult patients were randomized to receive intravenous acetaminophen or placebo starting prior to initiation of CPB and for every 6 hours for 4 doses. Acetaminophen concentrations measured 30 min into CPB and post-CPB were 11.9\u00b10.6 \u03bcg/mL (78.9\u00b13.9 \u03bcM) and 8.7\u00b10.3 \u03bcg/mL (57.6\u00b12.0 \u03bcM), respectively. Plasma free hemoglobin increased more than 15-fold during CPB, and haptoglobin decreased 73%, indicating hemolysis. Plasma and urinary markers of lipid peroxidation also increased during CPB but returned to baseline by the first postoperative day. Acetaminophen reduced plasma isofuran concentrations over the duration of the study (P = 0.05), and the intraoperative plasma isofuran concentrations that corresponded to peak hemolysis were attenuated in those subjects randomized to acetaminophen (P = 0.03). Perioperative acetaminophen did not affect plasma concentrations of F2-isoprostanes or urinary markers of lipid peroxidation. Conclusions: Intravenous acetaminophen attenuates the increase in intraoperative plasma isofuran concentrations that occurs during CPB, while urinary markers were unaffected. Trial Registration: ClinicalTrials.gov NCT01366976"
+    },
+    {
+      "slot_id": "aspirin_human",
+      "file_location": "aspirin_human_0178444.pdf",
+      "doi": "10.1371/journal.pone.0178444",
+      "pmcid": "PMC5444835",
+      "pmid": "28542447",
+      "title": "Exploratory plasma proteomic analysis in a randomized crossover trial of aspirin among healthy men and women",
+      "authors": "Xiaoliang Wang; Ali Shojaie; Yuzheng Zhang; David Shelley; Paul D. Lampe; Lisa Levy; Ulrike Peters; John D. Potter; Emily White; Johanna W. Lampe",
+      "year": "2017",
+      "journal": "PLOS ONE",
+      "topic": "aspirin_safety",
+      "ground_truth_evidence_type": "human_clinical_trial",
+      "pub_types": "research-article; Randomized Controlled Trial; Journal Article",
+      "cited_by_count": 3,
+      "page_count": 12,
+      "text_chars": 46831,
+      "file_size_bytes": 814191,
+      "sha256": "970f60c11a217f1f820d854bb18eaaee8619a426b7835cdfad0b35e856db9f40",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0178444&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Long-term use of aspirin is associated with lower risk of colorectal cancer and other cancers; however, the mechanism of chemopreventive effect of aspirin is not fully understood. Animal studies suggest that COX-2, NF\u03baB signaling and Wnt/\u03b2-catenin pathways may play a role, but no clinical trials have systematically evaluated the biological response to aspirin in healthy humans. Using a high-density antibody array, we assessed the difference in plasma protein levels after 60 days of regular dose aspirin (325 mg/day) compared to placebo in a randomized double-blinded crossover trial of 44 healthy non-smoking men and women, aged 21\u201345 years. The plasma proteome was analyzed on an antibody microarray with ~3,300 full-length antibodies, printed in triplicate. Moderated paired t-tests were performed on individual antibodies, and gene-set analyses were performed based on KEGG and GO pathways. Among the 3,000 antibodies analyzed, statistically significant differences in plasma protein levels were observed for nine antibodies after adjusting for false discoveries (FDR adjusted p-value<0.1). The most significant protein was succinate dehydrogenase subunit C (SDHC), a key enzyme complex of the mitochondrial tricarboxylic acid (TCA) cycle. The other statistically significant proteins (NR2F1, MSI1, MYH1, FOXO1, KHDRBS3, NFKBIE, LYZ and IKZF1) are involved in multiple pathways, including DNA base-pair repair, inflammation and oncogenic pathways. None of the 258 KEGG and 1,139 GO pathways was found to be statistically significant after FDR adjustment. This study suggests several chemopreventive mechanisms of aspirin in humans, which have previously been reported to play a role in anti- or pro-carcinogenesis in cell systems; however, larger, confirmatory studies are needed."
+    },
+    {
+      "slot_id": "dex_human",
+      "file_location": "dex_human_0275217.pdf",
+      "doi": "10.1371/journal.pone.0275217",
+      "pmcid": "PMC9529091",
+      "pmid": "36190994",
+      "title": "Low-dose versus high-dose dexamethasone for hospitalized patients with COVID-19 pneumonia: A randomized clinical trial",
+      "authors": "Huimin Wu; Salim Daouk; Jad Kebbe; Fawad Chaudry; Jarrod Harper; Brent Brown",
+      "year": "2022",
+      "journal": "PLOS ONE",
+      "topic": "dexamethasone_safety",
+      "ground_truth_evidence_type": "human_clinical_trial",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Randomized Controlled Trial; Journal Article",
+      "cited_by_count": 26,
+      "page_count": 12,
+      "text_chars": 37422,
+      "file_size_bytes": 825384,
+      "sha256": "b21680cd052b51ce6403238e8065e28fd3ddcc80057f0d3c3e2a5afb5629a027",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0275217&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Background: Dexamethasone 6 mg daily for 10 days is the recommended treatment for patients with severe or critical coronavirus disease 2019 (COVID-19). The evidence on the benefit of high-dose dexamethasone is limited. The goal of this study was to assess the effects of 6 mg daily vs. 20 mg daily of dexamethasone in hospitalized patients with COVID-19 pneumonia. Methods: We conducted a single-center, randomized, clinical trial involving hospitalized patients with COVID-19 pneumonia. Participants were randomized 1:1 to dexamethasone 6 mg daily or dexamethasone 20 mg daily, and were stratified by the WHO-Ordinal Scale for Clinical Improvement (OSCI). The primary outcome was clinical improvement equal to or greater than 2 points by OSCI on day 28. Secondary outcomes were 28-day mortality, intensive care unit-free days, and ventilator-free days on day 28. Results: Of the 107 patients who enrolled and completed the follow up, 55 patients enrolled in the low-dose group and 52 patients enrolled in the high-dose group. Treatment with dexamethasone 20 mg daily compared with dexamethasone 6 mg daily did not result in better clinical improvement based on OSCI on day 28 (71.2% vs. 78.2%; odds ratio, 1.45 [0.55\u20133.86]; p = 0.403). For participants who required high-flow oxygen or noninvasive ventilation at randomization, the 6-mg group had better survival than the 20-mg group on day 28 (100% vs. 57.1%; p = 0.025). Although more participants in the 6-mg group received immune modulators (40% vs. 21.2%; p = 0.035), 50% of death cases in the 20-mg group who required high-flow oxygen or noninvasive ventilation at randomization received immune modulators. Conclusions: Dexamethasone 20 mg daily did not result in better clinical outcome improvement, and was probably associated with higher 28-day mortality in patients on high-flow oxygen or noninvasive ventilation, compared with dexamethasone 6 mg daily. Trial registration: Clinialtrials.gov number, NCT04707534, registered January 13, 2021"
+    },
+    {
+      "slot_id": "doxo_human",
+      "file_location": "doxo_human_0124988.pdf",
+      "doi": "10.1371/journal.pone.0124988",
+      "pmcid": "PMC4409356",
+      "pmid": "25909710",
+      "title": "Plasma TNF-\u03b1 and Soluble TNF Receptor Levels after Doxorubicin with or without Co-Administration of Mesna\u2014A Randomized, Cross-Over Clinical Study",
+      "authors": "John Hayslip; Emily V. Dressler; Heidi Weiss; Tammy J. Taylor; Mara Chambers; Teresa Noel; Sumitra Miriyala; Jeriel T. R. Keeney; Xiaojia Ren; Rukhsana Sultana; Mary Vore; D. Allan Butterfield; Daret St Clair; Jeffrey A. Moscow",
+      "year": "2015",
+      "journal": "PLOS ONE",
+      "topic": "doxorubicin_cardiotoxicity",
+      "ground_truth_evidence_type": "human_clinical_trial",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Randomized Controlled Trial; Journal Article; Research Support, N.I.H., Extramural",
+      "cited_by_count": 41,
+      "page_count": 14,
+      "text_chars": 37363,
+      "file_size_bytes": 628921,
+      "sha256": "f4d41d27bd86f018e6b39ec3ca18b8971e002e9d1ba9e2a1f3f7392f7db7c1a0",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0124988&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Purpose: Chemotherapy-induced cognitive impairment (CICI) is a common sequelae of cancer therapy. Recent preclinical observations have suggested that CICI can be mediated by chemotherapy-induced plasma protein oxidation, which triggers TNF-\u03b1 mediated CNS damage. This study evaluated sodium-2-mercaptoethane sulfonate (Mesna) co-administration with doxorubicin to reduce doxorubicin-induced plasma protein oxidation and resultant cascade of TNF-\u03b1, soluble TNF receptor levels and related cytokines. Methods: Thirty-two evaluable patients were randomized using a crossover design to receive mesna or saline in either the first or second cycle of doxorubicin in the context of a standard chemotherapy regimen for either non-Hodgkin lymphoma or breast cancer. Mesna (360 mg/m2) or saline administration occurred 15 minutes prior and three hours post doxorubicin. Pre-treatment and post-treatment measurements of oxidative stress, TNF-\u03b1 and related cytokines were evaluated during the two experimental cycles of chemotherapy. Results: Co-administration of mesna with chemotherapy reduced post-treatment levels of TNF-related cytokines and TNF-receptor 1 (TNFR1) and TNF-receptor 2 (TNFR2) (p = 0.05 and p = 0.002, respectively). Patients with the highest pre-treatment levels of each cytokine and its receptors were the most likely to benefit from mesna co-administration. Conclusions: The extracellular anti-oxidant mesna, when co-administered during a single cycle of doxorubicin, reduced levels of TNF-\u03b1 and its receptors after that cycle of therapy, demonstrating for the first time a clinical interaction between mesna and doxorubicin, drugs often coincidentally co-administered in multi-agent regimens. These findings support further investigation to determine whether rationally-timed mesna co-administration with redox active chemotherapy may prevent or reduce the cascade of events that lead to CICI. Trial Registration: clinicaltrials.gov NCT01205503."
+    },
+    {
+      "slot_id": "ibuprofen_human",
+      "file_location": "ibuprofen_human_0104473.pdf",
+      "doi": "10.1371/journal.pone.0104473",
+      "pmcid": "PMC4131898",
+      "pmid": "25119571",
+      "title": "A Preliminary Pilot Randomized Crossover Study of Uzara (<i>Xysmalobium undulatum</i>) versus Ibuprofen in the Treatment of Primary Dysmenorrhea",
+      "authors": "Karim H. I. Abd-El-Maeboud; Mohamed A. M. F. Kortam; Mohamed S. Ali; Mostafa I. Ibrahim; Radwa M. M. Z. Mohamed",
+      "year": "2014",
+      "journal": "PLoS ONE",
+      "topic": "ibuprofen_safety",
+      "ground_truth_evidence_type": "human_clinical_trial",
+      "pub_types": "Clinical Trial, Phase III; Research Support, Non-U.S. Gov't; research-article; Randomized Controlled Trial; Journal Article",
+      "cited_by_count": 12,
+      "page_count": 7,
+      "text_chars": 34677,
+      "file_size_bytes": 442824,
+      "sha256": "b40b039556b23d4ed0ec7a7bcf56accf536aff621b654a30dcb18a1bc0f731e2",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0104473&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Objective: Preliminary evaluation of efficacy and safety of uzara use in treatment of moderate and severe primary dysmenorrhea in comparison to ibuprofen. Materials and Methods: This randomized, comparative two way cross-over study comprised 60 single female students at Faculty of Medicine, Ain Shams University, Egypt, aged 19\u201328 years with moderate (n\u200a=\u200a46) or severe (n\u200a=\u200a14) primary dysmenorrhea. Participants were randomized to take either uzara (80 mg/8 hours for two doses, then 40 mg/8 hours) then ibuprofen (400 mg/6 hours) in two subsequent cycles or vice versa. The pain intensity, using VAS, was recorded immediately before taking the medication (0 hour) and after 4, 12, 24, 48\u201360, 96\u2013120 hours. Main outcome measures included effectiveness of pain relief defined as drop of VAS to 3 or less, patient's global evaluation of the drug, absence from school, the use of a rescue medication, and, in those who continued the treatment, the pain intensity difference (PID) at different points after start of medication and its sum (SPID). Results: Uzara was comparably effective to ibuprofen (78.3% vs. 86.7% of cycles; respectively), with comparable rates of effectiveness on global evaluation (being around 50% for either drug), and rates of school absences (11.7% vs. 13.3%; respectively). The need for rescue medication was different (18.3% and 10%; respectively), albeit with no statistical significance. The means of PID at different time points and SPID were comparable, with significantly lower average mean of VAS scores compared to that felt with no medication (1.6 vs. 6.8, p<0.001). Side effects were less with uzara than ibuprofen (0% vs. 8.3%, p<0.05). Conclusions: Uzara might be as effective as ibuprofen in management of primary dysmenorrhea but with less side effects. These findings need to be confirmed by a properly designed trial with a larger sample size. Trial Registration: Current Controlled Trials ISRCTN25618258"
+    },
+    {
+      "slot_id": "metformin_human",
+      "file_location": "metformin_human_0203946.pdf",
+      "doi": "10.1371/journal.pone.0203946",
+      "pmcid": "PMC6155522",
+      "pmid": "30252913",
+      "title": "Improved glycemic control with minimal systemic metformin exposure: Effects of Metformin Delayed-Release (Metformin DR) targeting the lower bowel over 16 weeks in a randomized trial in subjects with type 2 diabetes",
+      "authors": "Robert R. Henry; Juan P. Frias; Brandon Walsh; Sharon Skare; John Hemming; Colleen Burns; Thomas A. Bicsak; Alain Baron; Mark Fineman",
+      "year": "2018",
+      "journal": "PLOS ONE",
+      "topic": "metformin_safety",
+      "ground_truth_evidence_type": "human_clinical_trial",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Multicenter Study; Randomized Controlled Trial; Journal Article",
+      "cited_by_count": 25,
+      "page_count": 17,
+      "text_chars": 56827,
+      "file_size_bytes": 4423810,
+      "sha256": "39c77a0b28f236b75a1bc2e779471d6d89b032f808ede54cc4f971368a808100",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0203946&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Objective: Metformin use is restricted in patients with renal impairment due to potential excess systemic accumulation. This study evaluated the glycemic effects and safety of metformin delayed-release (Metformin DR), which targets metformin delivery to the ileum to leverage its gut-based mechanisms of action while minimizing systemic exposure. Research designs and methods: Participants (T2DM [HbA1c 7\u201310.5%], eGFR \u226560 mL/min/1.73m2, not taking metformin for \u22652 months) were randomized to QD placebo (PBO); QD Metformin DR 600, 900, 1200, or 1500 mg; or to single-blind BID Metformin immediate-release (IR) 1000 mg. The primary endpoint was change in HbA1c for Metformin DR vs. PBO at 16 weeks in the modified intent-to-treat (mITT) population (\u2265 1 post-baseline HbA1c while on study drug), using a mixed-effects repeated measures model. Results: 571 subjects were randomized (56 years, 53% male, 80% white; BMI 32.2\u00b15.5 kg/m2; HbA1c 8.6\u00b10.9%; 51% metformin naive); 542 were in the mITT population. Metformin DR 1200 and 1500 mg significantly reduced HbA1c (-0.49\u00b10.13% and -0.62\u00b10.12%, respectively, vs. PBO -0.06\u00b10.13%; p<0.05) and FPG (Caverage Weeks 4\u201316: -22.3\u00b14.2 mg/dL and -25.1\u00b14.1 mg/dL, respectively vs. -2.5\u00b14.2 mg/dL p<0.05). Metformin IR elicited greater HbA1c improvement (-1.10\u00b10.13%; p<0.01 vs. Placebo and all doses of Metformin DR) but with ~3-fold greater plasma metformin exposure. Normalizing efficacy to systemic exposure, glycemic improvements with Metformin DR were 1.5-fold (HbA1c) and 2.1-fold (FPG) greater than Metformin IR. Adverse events were primarily gastrointestinal but these were less frequent with Metformin DR (<16% incidence) vs. Metformin IR (28%), particularly nausea (1\u20133% vs 10%). Conclusion: Metformin DR exhibited greater efficacy per unit plasma exposure than Metformin IR. Future studies will evaluate the effects of Metformin DR in patients with type 2 diabetes and advanced renal disease. Trial registration: Clinicaltrials.gov NCT02526524."
+    },
+    {
+      "slot_id": "apap_animal",
+      "file_location": "apap_animal_0191353.pdf",
+      "doi": "10.1371/journal.pone.0191353",
+      "pmcid": "PMC5771617",
+      "pmid": "29342206",
+      "title": "Silymarin prevents acetaminophen-induced hepatotoxicity in mice",
+      "authors": "Zuzana Papackova; Marie Heczkova; Helena Dankova; Eva Sticova; Alena Lodererova; Lenka Bartonova; Martin Poruba; Monika Cahova",
+      "year": "2018",
+      "journal": "PLOS ONE",
+      "topic": "acetaminophen_hepatotoxicity",
+      "ground_truth_evidence_type": "animal_study",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Journal Article",
+      "cited_by_count": 85,
+      "page_count": 20,
+      "text_chars": 57455,
+      "file_size_bytes": 19490519,
+      "sha256": "6de2023cf1151194b19a7d8de074511442d5e2c1f847a01a52d29ffbb1c32dce",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0191353&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Acetaminophen or paracetamol (APAP) overdose is a common cause of liver injury. Silymarin (SLM) is a hepatoprotective agent widely used for treating liver injury of different origin. In order to evaluate the possible beneficial effects of SLM, Balb/c mice were pretreated with SLM (100 mg/kg b.wt. per os) once daily for three days. Two hours after the last SLM dose, the mice were administered APAP (300 mg/kg b.wt. i.p.) and killed 6 (T6), 12 (T12) and 24 (T24) hours later. SLM-treated mice exhibited a significant reduction in APAP-induced liver injury, assessed according to AST and ALT release and histological examination. SLM treatment significantly reduced superoxide production, as indicated by lower GSSG content, lower HO-1 induction, alleviated nitrosative stress, decreased p-JNK activation and direct measurement of mitochondrial superoxide production in vitro. SLM did not affect the APAP-induced decrease in CYP2E1 activity and expression during the first 12 hrs. Neutrophil infiltration and enhanced expression of inflammatory markers were first detected at T12 in both groups. Inflammation progressed in the APAP group at T24 but became attenuated in SLM-treated animals. Histological examination suggests that necrosis the dominant cell death pathway in APAP intoxication, which is partially preventable by SLM pretreatment. We demonstrate that SLM significantly protects against APAP-induced liver damage through the scavenger activity of SLM and the reduction of superoxide and peroxynitrite content. Neutrophil-induced damage is probably secondary to necrosis development."
+    },
+    {
+      "slot_id": "dex_animal",
+      "file_location": "dex_animal_0058275.pdf",
+      "doi": "10.1371/journal.pone.0058275",
+      "pmcid": "PMC3597622",
+      "pmid": "23516459",
+      "title": "Creation of Lung-Targeted Dexamethasone Immunoliposome and Its Therapeutic Effect on Bleomycin-Induced Lung Injury in Rats",
+      "authors": "Xue-Yuan Chen; Shan-Mei Wang; Nan Li; Yang Hu; Yuan Zhang; Jin-Fu Xu; Xia Li; Jie Ren; Bo Su; Wei-Zhong Yuan; Xin-Rong Teng; Rong-Xuan Zhang; Dian-hua Jiang; Xavier Mulet; Hui-Ping Li",
+      "year": "2013",
+      "journal": "PLoS ONE",
+      "topic": "dexamethasone_safety",
+      "ground_truth_evidence_type": "animal_study",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Journal Article",
+      "cited_by_count": 28,
+      "page_count": 11,
+      "text_chars": 48139,
+      "file_size_bytes": 1734126,
+      "sha256": "59949626ed31493661ccdc394ba637b096753862b864637eb7c804bf7a5e7142",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0058275&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Objective: Acute lung injury (ALI), is a major cause of morbidity and mortality, which is routinely treated with the administration of systemic glucocorticoids. The current study investigated the distribution and therapeutic effect of a dexamethasone(DXM)-loaded immunoliposome (NLP) functionalized with pulmonary surfactant protein A (SP-A) antibody (SPA-DXM-NLP) in an animal model. Methods: DXM-NLP was prepared using film dispersion combined with extrusion techniques. SP-A antibody was used as the lung targeting agent. Tissue distribution of SPA-DXM-NLP was investigated in liver, spleen, kidney and lung tissue. The efficacy of SPA-DXM-NLP against lung injury was assessed in a rat model of bleomycin-induced acute lung injury. Results: The SPA-DXM-NLP complex was successfully synthesized and the particles were stable at 4\u00b0C. Pulmonary dexamethasone levels were 40 times higher with SPA-DXM-NLP than conventional dexamethasone injection. Administration of SPA-DXM-NLP significantly attenuated lung injury and inflammation, decreased incidence of infection, and increased survival in animal models. Conclusions: The administration of SPA-DXM-NLP to animal models resulted in increased levels of DXM in the lungs, indicating active targeting. The efficacy against ALI of the immunoliposomes was shown to be superior to conventional dexamethasone administration. These results demonstrate the potential of actively targeted glucocorticoid therapy in the treatment of lung disease in clinical practice."
+    },
+    {
+      "slot_id": "doxo_animal",
+      "file_location": "doxo_animal_0048398.pdf",
+      "doi": "10.1371/journal.pone.0048398",
+      "pmcid": "PMC3507887",
+      "pmid": "23209553",
+      "title": "Transcriptome Profiling of Peripheral Blood Cells Identifies Potential Biomarkers for Doxorubicin Cardiotoxicity in a Rat Model",
+      "authors": "Valentina K. Todorova; Marjorie L. Beggs; Robert R. Delongchamp; Ishwori Dhakal; Issam Makhoul; Jeanne Y. Wei; V. Suzanne Klimberg",
+      "year": "2012",
+      "journal": "PLoS ONE",
+      "topic": "doxorubicin_cardiotoxicity",
+      "ground_truth_evidence_type": "animal_study",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Journal Article; Research Support, N.I.H., Extramural",
+      "cited_by_count": 40,
+      "page_count": 14,
+      "text_chars": 64679,
+      "file_size_bytes": 1182766,
+      "sha256": "91d04c4ba64d355e4f951e7f241662325137b806405e00d4d34358f890f72e3d",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0048398&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Aims: Doxorubicin (DOX), a widely used anticancer agent, can cause an unpredictable cardiac toxicity which remains a major limitation in cancer chemotherapy. There is a need for noninvasive, sensitive and specific biomarkers which will allow identifying patients at risk for DOX-induced cardiotoxicity to prevent permanent cardiac damage. The aim of this study was to investigate whether the expression of specific genes in the peripheral blood can be used as surrogate marker(s) for DOX-induced cardiotoxicity. Methods/Results: Rats were treated with a single dose of DOX similar to one single dose that is often administered in humans. The cardiac and peripheral blood mononuclear cells (PBMCs) genome-wide expression profiling were examined using Illumina microarrays. The results showed 4,409 differentially regulated genes (DRG) in the hearts and 4,120 DRG in PBMC. Of these 2411 genes were similarly DRG (SDRG) in both the heart and PBMC. Pathway analysis of the three datasets of DRG using Gene Ontology (GO) enrichment analysis and Ingenuity Pathways Analysis (IPA) showed that most of the genes in these datasets fell into pathways related to oxidative stress response and protein ubiquination. IPA search for potential eligible biomarkers for cardiovascular disease within the SDRG list revealed 188 molecules. Conclusions: We report the first in-depth comparison of DOX-induced global gene expression profiles of hearts and PBMCs. The high similarity between the gene expression profiles of the heart and PBMC induced by DOX indicates that the PBMC transcriptome may serve as a surrogate marker of DOX-induced cardiotoxicity. Future directions of this research will include analysis of PBMC expression profiles of cancer patients treated with DOX-based chemotherapy to identify the cardiotoxicity risk, predict DOX-treatment response and ultimately to allow individualized anti-cancer therapy."
+    },
+    {
+      "slot_id": "metformin_animal",
+      "file_location": "metformin_animal_0150924.pdf",
+      "doi": "10.1371/journal.pone.0150924",
+      "pmcid": "PMC4786274",
+      "pmid": "26963617",
+      "title": "Effects of Metformin on Tissue Oxidative and Dicarbonyl Stress in Transgenic Spontaneously Hypertensive Rats Expressing Human C-Reactive Protein",
+      "authors": "Hana Mal\u00ednsk\u00e1; Olena Oliyarnyk; Vojt\u011bch \u0160kop; Jan \u0160ilhav\u00fd; Vladim\u00edr Landa; V\u00e1clav Z\u00eddek; Petr Mlejnek; Miroslava \u0160im\u00e1kov\u00e1; Hynek Strnad; Ludmila Kazdov\u00e1; Michal Pravenec",
+      "year": "2016",
+      "journal": "PLOS ONE",
+      "topic": "metformin_safety",
+      "ground_truth_evidence_type": "animal_study",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Journal Article",
+      "cited_by_count": 18,
+      "page_count": 14,
+      "text_chars": 49443,
+      "file_size_bytes": 430470,
+      "sha256": "30e13da8bb109fe2c3e38ca856c17c690dc6aa3ccaf56f256519b6c88c4c0a05",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0150924&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Inflammation and oxidative and dicarbonyl stress play important roles in the pathogenesis of type 2 diabetes. Metformin is the first-line drug of choice for the treatment of type 2 diabetes because it effectively suppresses gluconeogenesis in the liver. However, its \u201cpleiotropic\u201d effects remain controversial. In the current study, we tested the effects of metformin on inflammation, oxidative and dicarbonyl stress in an animal model of inflammation and metabolic syndrome, using spontaneously hypertensive rats that transgenically express human C-reactive protein (SHR-CRP). We treated 8-month-old male transgenic SHR-CRP rats with metformin (5 mg/kg/day) mixed as part of a standard diet for 4 weeks. A corresponding untreated control group of male transgenic SHR-CRP rats were fed a standard diet without metformin. In a similar fashion, we studied a group of nontransgenic SHR treated with metformin and an untreated group of nontransgenic SHR controls. In each group, we studied 6 animals. Parameters of glucose and lipid metabolism and oxidative and dicarbonyl stress were measured using standard methods. Gene expression profiles were determined using Affymetrix GeneChip Arrays. Statistical significance was evaluated by two-way ANOVA. In the SHR-CRP transgenic strain, we found that metformin treatment decreased circulating levels of inflammatory response marker IL-6, TNF\u03b1 and MCP-1 while levels of human CRP remained unchanged. Metformin significantly reduced oxidative stress (levels of conjugated dienes and TBARS) and dicarbonyl stress (levels of methylglyoxal) in left ventricles, but not in kidneys. No significant effects of metformin on oxidative and dicarbonyl stress were observed in SHR controls. In addition, metformin treatment reduced adipose tissue lipolysis associated with human CRP. Possible molecular mechanisms of metformin action\u2013studied by gene expression profiling in the liver\u2013revealed deregulated genes from inflammatory and insulin signaling, AMP-activated protein kinase (AMPK) signaling and gluconeogenesis pathways. It can be concluded that in the presence of high levels of human CRP, metformin protects against inflammation and oxidative and dicarbonyl stress in the heart, but not in the kidney. Accordingly, these cardioprotective effects of metformin might be especially effective in diabetic patients with high levels of CRP."
+    },
+    {
+      "slot_id": "apap_preclinical",
+      "file_location": "apap_preclinical_0145965.pdf",
+      "doi": "10.1371/journal.pone.0145965",
+      "pmcid": "PMC4694617",
+      "pmid": "26714183",
+      "title": "Differential Cytotoxicity of Acetaminophen in Mouse Macrophage J774.2 and Human Hepatoma HepG2 Cells: Protection by Diallyl Sulfide",
+      "authors": "Haider Raza; Annie John",
+      "year": "2015",
+      "journal": "PLOS ONE",
+      "topic": "acetaminophen_hepatotoxicity",
+      "ground_truth_evidence_type": "preclinical",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Journal Article",
+      "cited_by_count": 10,
+      "page_count": 15,
+      "text_chars": 47441,
+      "file_size_bytes": 3629286,
+      "sha256": "0853d4c947625ac515a64ecfe6879c56777ecbc8f511a8b9f64863da2dfbc1d1",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0145965&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Non-steroidal anti-inflammatory drugs (NSAIDs), including acetaminophen (APAP), have been reported to induce cytotoxicity in cancer and non-cancerous cells. Overdose of acetaminophen (APAP) causes liver injury in humans and animals. Hepatic glutathione (GSH) depletion followed by oxidative stress and mitochondrial dysfunction are believed to be the main causes of APAP toxicity. The precise molecular mechanism of APAP toxicity in different cellular systems is, however, not clearly understood. Our previous studies on mouse macrophage J774.2 cells treated with APAP strongly suggest induction of apoptosis associated with mitochondrial dysfunction and oxidative stress. In the present study, using human hepatoma HepG2 cells, we have further demonstrated that macrophages are a more sensitive target for APAP\u2014induced toxicity than HepG2 cells. Using similar dose- and time-point studies, a marked increase in apoptosis and DNA fragmentation were seen in macrophages compared to HepG2 cells. Differential effects of APAP on mitochondrial respiratory functions and oxidative stress were observed in the two cell lines which are presumably dependent on the varying degree of drug metabolism by the different cytochrome P450s and detoxification by glutathione S-transferase enzyme systems. Our results demonstrate a marked increase in the activity and expression of glutathione transferase (GST) and multidrug resistance (MDR1) proteins in APAP-treated HepG2 cells compared to macrophages. This may explain the apparent resistance of HepG2 cells to APAP toxicity. However, treatment of these cells with diallyl sulfide (DAS, 200 \u03bcM), a known chemopreventive agent from garlic extract, 24 h prior to APAP (10 \u03bcmol/ml for 18h) exhibited comparable cytoprotective effects in the two cell lines. These results may help in better understanding the mechanism of cytotoxicity caused by APAP and cytoprotection by chemopreventive agents in cancer and non-cancerous cellular systems."
+    },
+    {
+      "slot_id": "dex_preclinical",
+      "file_location": "dex_preclinical_0096252.pdf",
+      "doi": "10.1371/journal.pone.0096252",
+      "pmcid": "PMC4012982",
+      "pmid": "24806147",
+      "title": "Dexamethasone Palmitate Ameliorates Macrophages-Rich Graft-versus-Host Disease by Inhibiting Macrophage Functions",
+      "authors": "Satoshi Nishiwaki; Takayuki Nakayama; Makoto Murata; Tetsuya Nishida; Seitaro Terakura; Shigeki Saito; Tomonori Kato; Hiroki Mizuno; Nobuhiko Imahashi; Aika Seto; Yukiyasu Ozawa; Koichi Miyamura; Masafumi Ito; Kyosuke Takeshita; Hidefumi Kato; Shinya Toyokuni; Keisuke Nagao; Ryuzo Ueda; Tomoki Naoe",
+      "year": "2014",
+      "journal": "PLoS ONE",
+      "topic": "dexamethasone_safety",
+      "ground_truth_evidence_type": "preclinical",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Journal Article",
+      "cited_by_count": 33,
+      "page_count": 7,
+      "text_chars": 40146,
+      "file_size_bytes": 773522,
+      "sha256": "e1657df27e1df3024704a34e4e3cb5d0470917019e68f74d5cf48a497248216d",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0096252&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Macrophage infiltration of skin GVHD lesions correlates directly with disease severity, but the mechanisms underlying this relationship remain unclear and GVHD with many macrophages is a therapeutic challenge. Here, we characterize the macrophages involved in GVHD and report that dexamethasone palmitate (DP), a liposteroid, can ameliorate such GVHD by inhibiting macrophage functions. We found that host-derived macrophages could exacerbate GVHD in a mouse model through expression of higher levels of pro-inflammatory TNF-\u03b1 and IFN-\u03b3, and lower levels of anti-inflammatory IL-10 than resident macrophages in mice without GVHD. DP significantly decreased the viability and migration capacity of primary mouse macrophages compared to conventional dexamethasone in vitro. DP treatment on day 7 and day 14 decreased macrophage number, and attenuated GVHD score and subsequent mortality in a murine model. This is the first study to provide evidence that therapy for GVHD should be changed on the basis of infiltrating cell type."
+    },
+    {
+      "slot_id": "doxo_preclinical",
+      "file_location": "doxo_preclinical_0064526.pdf",
+      "doi": "10.1371/journal.pone.0064526",
+      "pmcid": "PMC3665796",
+      "pmid": "23724057",
+      "title": "Isorhamnetin Protects against Doxorubicin-Induced Cardiotoxicity In Vivo and In Vitro",
+      "authors": "Jing Sun; Guibo Sun; Xiangbao Meng; Hongwei Wang; Yun Luo; Meng Qin; Bo Ma; Min Wang; Dayong Cai; Peng Guo; Xiaobo Sun",
+      "year": "2013",
+      "journal": "PLoS ONE",
+      "topic": "doxorubicin_cardiotoxicity",
+      "ground_truth_evidence_type": "preclinical",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Journal Article",
+      "cited_by_count": 83,
+      "page_count": 14,
+      "text_chars": 58808,
+      "file_size_bytes": 7697630,
+      "sha256": "27da896370c7136a8345ce6d431b288187e3c192611a78535bcf7712d2a8acd1",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0064526&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "Doxorubicin (Dox) is an anthracycline antibiotic for cancer therapy with limited usage due to cardiotoxicity. Isorhamnetin is a nature antioxidant with obvious cardiac protective effect. The aim of this study is going to investigate the possible protective effect of isorhamnetin against Dox-induced cardiotoxicity and its underlying mechanisms. In an in vivo investigation, rats were intraperitoneally (i.p.) administered with Dox to duplicate the model of Dox-induced chronic cardiotoxicity. Daily pretreatment with isorhamnetin (5 mg/kg, i.p.) for 7 days was found to reduce Dox-induced myocardial damage significantly, including the decline of cardiac index, decrease in the release of serum cardiac enzymes and amelioration of heart vacuolation. In vitro studies on H9c2 cardiomyocytes, isorhamnetin was effective to reduce Dox-induced cell toxicity. A further mechanism study indicated that isorhamnetin pretreatment can counteract Dox-induced oxidative stress and suppress the activation of mitochondrion apoptotic pathway and mitogen-activated protein kinase pathway. Isorhamnetin also potentiated the anti-cancer activity of Dox in MCF-7, HepG2 and Hep2 cells. These findings indicated that isorhamnetin can be used as an adjuvant therapy for the long-term clinical use of Dox."
+    },
+    {
+      "slot_id": "metformin_preclinical",
+      "file_location": "metformin_preclinical_0206764.pdf",
+      "doi": "10.1371/journal.pone.0206764",
+      "pmcid": "PMC6219783",
+      "pmid": "30399175",
+      "title": "Metformin reveals a mitochondrial copper addiction of mesenchymal cancer cells",
+      "authors": "Sebastian M\u00fcller; Antoine Versini; Fabien Sindikubwabo; Guillaume Belthier; Supaporn Niyomchon; Julie Pannequin; Laurence Grimaud; Tatiana Ca\u00f1eque; Rapha\u00ebl Rodriguez",
+      "year": "2018",
+      "journal": "PLOS ONE",
+      "topic": "metformin_safety",
+      "ground_truth_evidence_type": "preclinical",
+      "pub_types": "Research Support, Non-U.S. Gov't; research-article; Journal Article",
+      "cited_by_count": 29,
+      "page_count": 16,
+      "text_chars": 52838,
+      "file_size_bytes": 1707719,
+      "sha256": "a83618fb501e849f201d008b790c37b644ade185e0d3ddfcc0a438af09207c67",
+      "source_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0206764&type=printable",
+      "license": "CC-BY (PLOS Open Access)",
+      "abstract": "The clinically approved drug metformin has been shown to selectively kill persister cancer cells through mechanisms that are not fully understood. To provide further mechanistic insights, we developed a drug surrogate that phenocopies metformin and can be labeled in situ by means of click chemistry. Firstly, we found this molecule to be more potent than metformin in several cancer cell models. Secondly, this technology enabled us to provide visual evidence of mitochondrial targeting with this class of drugs. A combination of fluorescence microscopy and cyclic voltammetry indicated that metformin targets mitochondrial copper, inducing the production of reactive oxygen species in this organelle, mitochondrial dysfunction and apoptosis. Importantly, this study revealed that mitochondrial copper is required for the maintenance of a mesenchymal state of human cancer cells, and that metformin can block the epithelial-to-mesenchymal transition, a biological process that normally accounts for the genesis of persister cancer cells, through direct copper targeting."
+    }
+  ]
+}

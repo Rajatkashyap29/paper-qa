@@ -1245,3 +1245,139 @@ Please read and cite the following papers if you use this software:
     url = {https://doi.org/10.48550/arXiv.2312.07559}
 }
 ```
+
+---
+
+## Biomedical Retrieval Pipeline Upgrade
+
+This fork extends PaperQA2 with an **opt-in, modular biomedical retrieval stack** that preserves the original PaperQA2 pipeline identically when `Settings.retrieval.enabled` is `False` (default).
+
+### Key Upgrades
+
+1. **Pure-Python Biomedical Okapi BM25 + Weighted RRF (`src/paperqa/retrieval/hybrid.py`)**
+   - Zero extra dependencies; preserves biomedical identifiers (`NCT04707534`, `IL-6`, `CYP3A4`, `mg/kg`, `COVID-19`, `HepG2`).
+   - Fuses dense `VectorStore` cosine rankings and BM25 lexical rankings with configurable weighted Reciprocal Rank Fusion (`rrf_k`, `bm25_weight`, `dense_weight`).
+2. **Biomedical CrossEncoder Reranking (`src/paperqa/retrieval/reranker.py`)**
+   - Primary model: `ncbi/MedCPT-Cross-Encoder` (~109M params, PubMedBERT-based).
+   - Automatic fallback: `cross-encoder/ms-marco-MiniLM-L-6-v2` (and safe pass-through with warnings if neither loads).
+3. **Evidence Classification & Prioritization (`src/paperqa/retrieval/evidence_filter.py`)**
+   - Distinguishes `human_clinical_trial`, `preclinical`, `animal_study`, and `unknown` using structured metadata first (`ClinicalTrials.gov`, `pub_types`, title/citation) plus guarded body cues that discount passing background mentions.
+   - Default `prioritize` mode keeps **all** candidates with explicit confidence, matched signals, and `FilterDecision` records (`strict_human` also includes safe fallback retention).
+4. **FastAPI Service (`src/paperqa/api/`)**
+   - Endpoints: `GET /health`, `GET /documents`, `POST /documents/ingest`, `POST /documents/ingest-directory`, `POST /retrieve`, and `POST /query`.
+   - Returns citations, document details, snippets, evidence type, dense/BM25/RRF/rerank/final scores, and per-stage latency.
+   - Runs honestly in retrieval-only mode (`answer_status="retrieval_only_no_llm"`) when no LLM API key is configured.
+5. **Docker Setup (`Dockerfile`, `docker-compose.yml`, `.env.example`)**
+   - Persistent `/data` volume for ingested documents, index state, and HuggingFace model cache; built-in `/health` check; zero hardcoded secrets.
+6. **Windows Compatibility Fixes**
+   - Fixed `Docs.aadd_file()` temp-file reopen locking (`PermissionError` on Windows) in `src/paperqa/docs.py`.
+
+### Documentation
+
+- Architecture: [docs/architecture.md](docs/architecture.md)
+- Evaluation Methodology: [docs/evaluation_methodology.md](docs/evaluation_methodology.md)
+- Retrieval Error Analysis (real examples + regression): [docs/error_analysis.md](docs/error_analysis.md)
+
+### Setup (Windows PowerShell)
+
+```powershell
+# Core environment is already synced in .venv via `uv sync`
+# Install optional FastAPI dependencies:
+uv pip install "fastapi>=0.115" "uvicorn[standard]>=0.30" "python-multipart>=0.0.9"
+
+# Configure environment variables (optional LLM API keys)
+Copy-Item .env.example .env
+```
+
+### Usage in Python (Opt-In)
+
+```python
+from paperqa import Docs, RetrievalSettings, Settings
+
+settings = Settings(
+    embedding="st-all-mpnet-base-v2",
+    retrieval=RetrievalSettings(
+        enabled=True,
+        bm25_weight=0.5,
+        dense_weight=0.5,
+        rrf_k=60,
+        reranker_model="ncbi/MedCPT-Cross-Encoder",
+        reranker_fallback_model="cross-encoder/ms-marco-MiniLM-L-6-v2",
+        evidence_filter_mode="prioritize",
+    ),
+)
+
+docs = Docs()
+trace = await docs.retrieve_candidates("doxorubicin cardiotoxicity clinical trial", k=5, settings=settings)
+for cand in trace.candidates:
+    print(cand.final_rank, cand.docname, cand.evidence.evidence_type, cand.rerank_score, cand.rrf_score)
+```
+
+### Reproducible Corpus & Evaluation
+
+```powershell
+# 1. Download open-access CC-BY PLOS corpus (14 PDFs + manifest.csv)
+.venv\Scripts\python.exe scripts\download_papers.py
+.venv\Scripts\python.exe scripts\finalize_corpus.py
+
+# 2. Run 45-question evaluation (baseline vs hybrid vs rerank vs full upgraded)
+$env:HF_HUB_OFFLINE = "1"
+$env:PQA_RERANKER_LOCAL_ONLY = "true"
+.venv\Scripts\python.exe -u scripts\run_evaluation.py
+```
+
+#### Actual Measured Results (`data/eval_questions.csv`, 14 PDFs / 434 chunks / 45 questions)
+
+Embeddings: `st-all-mpnet-base-v2`. Reranker used: `cross-encoder/ms-marco-MiniLM-L-6-v2` (automatic fallback; `ncbi/MedCPT-Cross-Encoder` was not pre-cached in offline mode). Full CSVs: `results/baseline_results.csv`, `results/upgraded_results.csv`, `results/comparison.csv`.
+
+| Mode | Hit@1 | Hit@3 | Top-3 Citation Precision | MRR | Human-Trial Top-1 | Cross-Evidence Hit@1 | Median Latency (ms) | Answer Accuracy | Unsupported Claim Rate |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `baseline_mmr` | 0.9556 | 0.9778 | 0.9333 | 0.9722 | 0.9630 | 0.8000 | 83.41 | `PENDING_LLM_API_KEY` | `PENDING_LLM_API_KEY` |
+| `hybrid_only` | 0.8889 | 0.9556 | 0.8963 | 0.9322 | 0.9259 | 0.7000 | 86.16 | `PENDING_LLM_API_KEY` | `PENDING_LLM_API_KEY` |
+| `hybrid_rerank` | 0.9556 | 1.0000 | 0.9482 | 0.9741 | 0.9259 | 0.9000 | 3027.53 | `PENDING_LLM_API_KEY` | `PENDING_LLM_API_KEY` |
+| **`upgraded_full`** | **0.9778** | **1.0000** | **0.9852** | **0.9852** | **1.0000** | **1.0000** | **3257.66** | `PENDING_LLM_API_KEY` | `PENDING_LLM_API_KEY` |
+
+- Document-level `EvidenceClassifier` accuracy: **13/14 (92.9%)** (zero ground-truth leakage; `metformin_preclinical_0206764.pdf` safely fell back to `unknown`).
+- **6 improved queries** and **1 regressed query (`Q43`)** are documented in [docs/error_analysis.md](docs/error_analysis.md).
+
+### Running the FastAPI Server
+
+```powershell
+# Local (Windows PowerShell)
+.venv\Scripts\uvicorn.exe paperqa.api.app:app --host 127.0.0.1 --port 8000
+
+# Swagger UI: http://127.0.0.1:8000/docs
+# Health check: http://127.0.0.1:8000/health
+```
+
+### Running with Docker
+
+```powershell
+# Ensure Docker Desktop is running, then:
+Copy-Item .env.example .env
+docker compose up --build -d
+curl.exe http://localhost:8000/health
+```
+
+### Environment Variables
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `PQA_STORAGE_DIR` | `data/api_store` (`/data/api_store` in Docker) | Persistent storage for uploads and serialized `Docs` index. |
+| `PQA_EMBEDDING_MODEL` | `st-all-mpnet-base-v2` | Embedding model identifier (prefix `st-` for local SentenceTransformers). |
+| `PQA_RERANKER_MODEL` | `ncbi/MedCPT-Cross-Encoder` | Primary CrossEncoder reranker model. |
+| `PQA_RERANKER_FALLBACK_MODEL` | `cross-encoder/ms-marco-MiniLM-L-6-v2` | Fallback CrossEncoder model if primary cannot load. |
+| `PQA_RERANKER_LOCAL_ONLY` | `false` | Set `true` to load only locally cached HuggingFace models. |
+| `HF_HOME` | *(HF default)* (`/data/hf_cache` in Docker) | HuggingFace model cache directory. |
+| `PQA_LLM_MODEL` | `openai/gpt-4o-mini` | Optional LiteLLM model for `POST /query` answer generation. |
+| `OPENAI_API_KEY` / `GEMINI_API_KEY` / `ANTHROPIC_API_KEY` | *(unset)* | Optional provider credentials; leave unset for retrieval-only mode. |
+| `PQA_LLM_BASE_URL` | *(unset)* | Optional OpenAI-compatible local server URL (e.g., Ollama/vLLM). |
+
+### Running Tests
+
+```powershell
+.venv\Scripts\python.exe -m pytest tests/test_hybrid_retrieval.py tests/test_reranker.py tests/test_evidence_filter.py tests/test_pipeline_integration.py tests/test_api.py -q
+```
+
+> **Note (Windows / pytest-timer)**: The pre-installed `pytest-timer 1.0.0` plugin raises `AttributeError: 'Namespace' object has no attribute 'timer_no_color'` at session teardown on pytest 9.0.2 after all tests execute.
+

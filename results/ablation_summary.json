@@ -1,0 +1,366 @@
+{
+  "config": {
+    "embedding_model": "st-all-mpnet-base-v2",
+    "reranker_primary": "ncbi/MedCPT-Cross-Encoder",
+    "reranker_fallback": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_actual_used": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_fallback_used": true,
+    "chunk_chars": 2500,
+    "chunk_overlap": 250,
+    "top_k": 5,
+    "corpus_docs": 14,
+    "corpus_chunks": 434,
+    "num_questions": 45,
+    "llm_api_key_configured": false
+  },
+  "evidence_classifier": {
+    "total_docs": 14,
+    "correct": 13,
+    "accuracy": 0.9286,
+    "per_doc": [
+      {
+        "file_location": "apap_animal_0191353.pdf",
+        "ground_truth": "animal_study",
+        "predicted": "animal_study",
+        "correct": true,
+        "confidence": 0.87,
+        "source": "title+text",
+        "matched_signals": [
+          "title:rodent_mention(2)",
+          "body:animal_strain(1)",
+          "body:animal_protocol(1)",
+          "body:rodent_mention(5)",
+          "doc_overview:animal_strain(1)",
+          "doc_overview:animal_protocol(1)",
+          "doc_overview:rodent_mention(5)",
+          "doc_overview:in_vitro(1)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "apap_human_0117625.pdf",
+        "ground_truth": "human_clinical_trial",
+        "predicted": "human_clinical_trial",
+        "correct": true,
+        "confidence": 0.8748,
+        "source": "metadata+text",
+        "matched_signals": [
+          "metadata:pub_types=clinical_trial",
+          "title:clinical_trial(2)",
+          "body:clinical_trial(2)",
+          "body:animal_endpoint(1)",
+          "doc_overview:trial_design(2)",
+          "doc_overview:clinical_trial(4)",
+          "doc_overview:animal_endpoint(1)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "apap_preclinical_0145965.pdf",
+        "ground_truth": "preclinical",
+        "predicted": "preclinical",
+        "correct": true,
+        "confidence": 0.8469,
+        "source": "title+text",
+        "matched_signals": [
+          "title:rodent_mention(2)",
+          "title:cell_line(2)",
+          "title:primary_cells(2)",
+          "title:culture_assay(2)",
+          "body:rodent_mention(3)",
+          "body:cell_line(5)",
+          "body:primary_cells(5)",
+          "body:culture_assay(3)",
+          "doc_overview:rodent_mention(3)",
+          "doc_overview:cell_line(7)",
+          "doc_overview:primary_cells(6)",
+          "doc_overview:culture_assay(5)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "aspirin_human_0178444.pdf",
+        "ground_truth": "human_clinical_trial",
+        "predicted": "human_clinical_trial",
+        "correct": true,
+        "confidence": 1.0,
+        "source": "metadata+text",
+        "matched_signals": [
+          "metadata:pub_types=clinical_trial",
+          "body:trial_design(1)",
+          "doc_overview:trial_design(1)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "dex_animal_0058275.pdf",
+        "ground_truth": "animal_study",
+        "predicted": "animal_study",
+        "correct": true,
+        "confidence": 1.0,
+        "source": "title+text",
+        "matched_signals": [
+          "title:rodent_mention(2)",
+          "body:rodent_mention(2)",
+          "body:animal_endpoint(1)",
+          "doc_overview:rodent_mention(3)",
+          "doc_overview:animal_endpoint(1)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "dex_human_0275217.pdf",
+        "ground_truth": "human_clinical_trial",
+        "predicted": "human_clinical_trial",
+        "correct": true,
+        "confidence": 1.0,
+        "source": "metadata+text",
+        "matched_signals": [
+          "metadata:pub_types=clinical_trial",
+          "title:clinical_trial(2)",
+          "title:human_cohort(2)",
+          "body:clinical_trial(3)",
+          "body:human_cohort(4)",
+          "body:participant_safety(1)",
+          "doc_overview:clinical_trial(3)",
+          "doc_overview:human_cohort(4)",
+          "doc_overview:participant_safety(3)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "dex_preclinical_0096252.pdf",
+        "ground_truth": "preclinical",
+        "predicted": "preclinical",
+        "correct": true,
+        "confidence": 0.8131,
+        "source": "title+text",
+        "matched_signals": [
+          "title:primary_cells(4)",
+          "body:rodent_mention(4)",
+          "body:in_vitro(1)",
+          "body:primary_cells(10)",
+          "doc_overview:rodent_mention(5)",
+          "doc_overview:in_vitro(1)",
+          "doc_overview:primary_cells(19)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "doxo_animal_0048398.pdf",
+        "ground_truth": "animal_study",
+        "predicted": "animal_study",
+        "correct": true,
+        "confidence": 1.0,
+        "source": "title+text",
+        "matched_signals": [
+          "title:rodent_mention(2)",
+          "body:animal_protocol(1)",
+          "body:rodent_mention(2)",
+          "doc_overview:animal_protocol(1)",
+          "doc_overview:rodent_mention(3)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "doxo_human_0124988.pdf",
+        "ground_truth": "human_clinical_trial",
+        "predicted": "human_clinical_trial",
+        "correct": true,
+        "confidence": 0.6935,
+        "source": "metadata+text",
+        "matched_signals": [
+          "metadata:pub_types=clinical_trial",
+          "body:preclinical_assay(1)",
+          "doc_overview:preclinical_assay(1)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "doxo_preclinical_0064526.pdf",
+        "ground_truth": "preclinical",
+        "predicted": "preclinical",
+        "correct": true,
+        "confidence": 0.7784,
+        "source": "title+text",
+        "matched_signals": [
+          "title:in_vitro(2)",
+          "body:animal_dosing(1)",
+          "body:rodent_mention(1)",
+          "body:in_vitro(3)",
+          "body:cell_line(3)",
+          "body:primary_cells(1)",
+          "doc_overview:animal_dosing(1)",
+          "doc_overview:rodent_mention(1)",
+          "doc_overview:in_vitro(3)",
+          "doc_overview:cell_line(3)",
+          "doc_overview:primary_cells(2)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "ibuprofen_human_0104473.pdf",
+        "ground_truth": "human_clinical_trial",
+        "predicted": "human_clinical_trial",
+        "correct": true,
+        "confidence": 1.0,
+        "source": "metadata+text",
+        "matched_signals": [
+          "metadata:pub_types=clinical_trial",
+          "body:participant_safety(1)",
+          "doc_overview:participant_safety(1)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "metformin_animal_0150924.pdf",
+        "ground_truth": "animal_study",
+        "predicted": "animal_study",
+        "correct": true,
+        "confidence": 1.0,
+        "source": "title+text",
+        "matched_signals": [
+          "title:rodent_mention(2)",
+          "body:animal_protocol(1)",
+          "body:rodent_mention(5)",
+          "body:animal_endpoint(1)",
+          "doc_overview:animal_protocol(2)",
+          "doc_overview:rodent_mention(6)",
+          "doc_overview:animal_endpoint(1)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "metformin_human_0203946.pdf",
+        "ground_truth": "human_clinical_trial",
+        "predicted": "human_clinical_trial",
+        "correct": true,
+        "confidence": 1.0,
+        "source": "metadata+text",
+        "matched_signals": [
+          "metadata:pub_types=clinical_trial",
+          "body:participant_safety(1)",
+          "doc_overview:trial_endpoint(1)",
+          "doc_overview:participant_safety(1)"
+        ],
+        "notes": []
+      },
+      {
+        "file_location": "metformin_preclinical_0206764.pdf",
+        "ground_truth": "preclinical",
+        "predicted": "unknown",
+        "correct": false,
+        "confidence": 0.0,
+        "source": "fallback_unknown",
+        "matched_signals": [],
+        "notes": [
+          "Insufficient biomedical study-design signals."
+        ]
+      }
+    ]
+  },
+  "summaries": [
+    {
+      "mode": "baseline_mmr",
+      "num_questions": 45,
+      "top3_citation_precision": 0.9333,
+      "hit_at_1": 0.9556,
+      "hit_at_3": 0.9778,
+      "hit_at_5": 1.0,
+      "mrr": 0.9722,
+      "top1_evidence_match_all": 0.9556,
+      "top3_evidence_precision_all": 0.9407,
+      "human_trial_top1_rate": 0.963,
+      "human_trial_top3_precision": 0.963,
+      "cross_evidence_hit_at_1": 0.8,
+      "cross_evidence_mrr": 0.875,
+      "exact_id_hit_at_1": 1.0,
+      "exact_id_mrr": 1.0,
+      "latency_mean_ms": 83.96,
+      "latency_median_ms": 83.41,
+      "latency_p95_ms": 101.78,
+      "answer_accuracy": "PENDING_LLM_API_KEY",
+      "unsupported_claim_rate": "PENDING_LLM_API_KEY",
+      "reranker_model_used": "none",
+      "reranker_fallback_used": false,
+      "reranker_warning": ""
+    },
+    {
+      "mode": "hybrid_only",
+      "num_questions": 45,
+      "top3_citation_precision": 0.8963,
+      "hit_at_1": 0.8889,
+      "hit_at_3": 0.9556,
+      "hit_at_5": 1.0,
+      "mrr": 0.9322,
+      "top1_evidence_match_all": 0.9111,
+      "top3_evidence_precision_all": 0.9333,
+      "human_trial_top1_rate": 0.9259,
+      "human_trial_top3_precision": 0.9383,
+      "cross_evidence_hit_at_1": 0.7,
+      "cross_evidence_mrr": 0.795,
+      "exact_id_hit_at_1": 0.9474,
+      "exact_id_mrr": 0.9737,
+      "latency_mean_ms": 91.61,
+      "latency_median_ms": 86.16,
+      "latency_p95_ms": 117.41,
+      "answer_accuracy": "PENDING_LLM_API_KEY",
+      "unsupported_claim_rate": "PENDING_LLM_API_KEY",
+      "reranker_model_used": "none",
+      "reranker_fallback_used": false,
+      "reranker_warning": ""
+    },
+    {
+      "mode": "hybrid_rerank",
+      "num_questions": 45,
+      "top3_citation_precision": 0.9482,
+      "hit_at_1": 0.9556,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 0.9741,
+      "top1_evidence_match_all": 0.9333,
+      "top3_evidence_precision_all": 0.9259,
+      "human_trial_top1_rate": 0.9259,
+      "human_trial_top3_precision": 0.9259,
+      "cross_evidence_hit_at_1": 0.9,
+      "cross_evidence_mrr": 0.9333,
+      "exact_id_hit_at_1": 1.0,
+      "exact_id_mrr": 1.0,
+      "latency_mean_ms": 2888.05,
+      "latency_median_ms": 3027.53,
+      "latency_p95_ms": 4148.47,
+      "answer_accuracy": "PENDING_LLM_API_KEY",
+      "unsupported_claim_rate": "PENDING_LLM_API_KEY",
+      "reranker_model_used": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "reranker_fallback_used": true,
+      "reranker_warning": "Primary reranker 'ncbi/MedCPT-Cross-Encoder' failed to load: 'NoneType' object has no attribute 'endswith'"
+    },
+    {
+      "mode": "upgraded_full",
+      "num_questions": 45,
+      "top3_citation_precision": 0.9852,
+      "hit_at_1": 0.9778,
+      "hit_at_3": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 0.9852,
+      "top1_evidence_match_all": 0.9556,
+      "top3_evidence_precision_all": 0.963,
+      "human_trial_top1_rate": 1.0,
+      "human_trial_top3_precision": 1.0,
+      "cross_evidence_hit_at_1": 1.0,
+      "cross_evidence_mrr": 1.0,
+      "exact_id_hit_at_1": 1.0,
+      "exact_id_mrr": 1.0,
+      "latency_mean_ms": 3349.13,
+      "latency_median_ms": 3257.66,
+      "latency_p95_ms": 4215.39,
+      "answer_accuracy": "PENDING_LLM_API_KEY",
+      "unsupported_claim_rate": "PENDING_LLM_API_KEY",
+      "reranker_model_used": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "reranker_fallback_used": true,
+      "reranker_warning": "Primary reranker 'ncbi/MedCPT-Cross-Encoder' failed to load: 'NoneType' object has no attribute 'endswith'"
+    }
+  ],
+  "improved_count": 6,
+  "regressed_count": 1
+}

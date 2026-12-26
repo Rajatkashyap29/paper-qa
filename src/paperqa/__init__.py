@@ -18,17 +18,33 @@ from paperqa.llms import (
     QdrantVectorStore,
     VectorStore,
 )
-from paperqa.settings import Settings, get_settings
+from paperqa.retrieval import (
+    BiomedicalReranker,
+    BiomedicalRetrievalPipeline,
+    EvidenceClassifier,
+    EvidenceFilter,
+    EvidenceType,
+    HybridRetriever,
+    RetrievalCandidate,
+    RetrievalTrace,
+)
+from paperqa.settings import RetrievalSettings, Settings, get_settings
 from paperqa.types import Context, Doc, DocDetails, Text
 from paperqa.version import __version__
 
 __all__ = [
+    "BiomedicalReranker",
+    "BiomedicalRetrievalPipeline",
     "Context",
     "Doc",
     "DocDetails",
     "Docs",
     "EmbeddingModel",
+    "EvidenceClassifier",
+    "EvidenceFilter",
+    "EvidenceType",
     "HybridEmbeddingModel",
+    "HybridRetriever",
     "LLMModel",
     "LLMResult",
     "LiteLLMEmbeddingModel",
@@ -36,6 +52,9 @@ __all__ = [
     "NumpyVectorStore",
     "PQASession",
     "QdrantVectorStore",
+    "RetrievalCandidate",
+    "RetrievalSettings",
+    "RetrievalTrace",
     "SentenceTransformerEmbeddingModel",
     "Settings",
     "SparseEmbeddingModel",
